@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(textutil -convert txt -stdout:*)",
+      "Bash(docker-compose up:*)"
+    ]
+  }
+}

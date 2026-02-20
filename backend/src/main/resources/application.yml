@@ -1,0 +1,19 @@
+server:
+  port: 8080
+  tomcat:
+    max-threads: 10
+    min-spare-threads: 2
+
+spring:
+  application:
+    name: nara-bid-search
+
+data:
+  go:
+    kr:
+      api-key: ${DATA_GO_KR_API_KEY:test-key}
+
+logging:
+  level:
+    com.procurement: INFO
+    root: WARN

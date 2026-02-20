@@ -1,0 +1,8 @@
+.env
+.DS_Store
+node_modules/
+frontend/node_modules/
+frontend/build/
+backend/target/
+*.class
+*.jar

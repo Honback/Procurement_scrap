@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    container_name: procurement-backend
+    environment:
+      - DATA_GO_KR_API_KEY=${DATA_GO_KR_API_KEY}
+      - JAVA_OPTS=-Xms128m -Xmx256m -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m
+    mem_limit: 400m
+    memswap_limit: 400m
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: procurement-frontend
+    ports:
+      - "80:80"
+    mem_limit: 64m
+    memswap_limit: 64m
+    depends_on:
+      - backend
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    driver: bridge
